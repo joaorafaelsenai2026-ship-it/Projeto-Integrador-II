@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoVault | Corretora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">₿ <span>CryptoVault</span></div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+
+        <nav>
+            <button class="nav-item active" data-page="dashboard">⌂ Dashboard</button>
+            <button class="nav-item" data-page="criptomoedas">₿ Criptomoedas</button>
+            <button class="nav-item" data-page="carteiras">▣ Carteiras</button>
+            <button class="nav-item" data-page="transacoes">⇄ Transações</button>
+            <button class="nav-item" data-page="historico">◷ Histórico de preços</button>
+            <button class="nav-item" data-page="usuarios">♙ Usuários</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span>Plataforma de investimentos</span>
+            <strong>Projeto Corretora</strong>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="welcome">BEM-VINDO À CRYPTOVAULT</p>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+            <button class="refresh-btn" onclick="carregarDados()">↻ Atualizar dados</button>
+        </header>
+
+        <section class="page active" id="dashboard">
+            <div class="intro">
+                <div>
+                    <h2>Visão geral</h2>
+                    <p>Acompanhe os dados da sua corretora em um só lugar.</p>
+                </div>
+                <span class="status">● Sistema conectado</span>
+            </div>
+
+            <div class="cards">
+                <article class="stat-card">
+                    <span>Usuários cadastrados</span>
+                    <strong id="total-usuarios">0</strong>
+                    <small>Clientes da plataforma</small>
+                </article>
+                <article class="stat-card">
+                    <span>Criptomoedas</span>
+                    <strong id="total-criptos">0</strong>
+                    <small>Ativos cadastrados</small>
+                </article>
+                <article class="stat-card">
+                    <span>Carteiras</span>
+                    <strong id="total-carteiras">0</strong>
+                    <small>Carteiras registradas</small>
+                </article>
+                <article class="stat-card">
+                    <span>Transações</span>
+                    <strong id="total-transacoes">0</strong>
+                    <small>Operações registradas</small>
+                </article>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Criptomoedas recentes</h2>
+                        <p>Ativos cadastrados na corretora</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Criptomoeda</th><th>Preço registrado</th><th>Site</th></tr>
+                        </thead>
+                        <tbody id="dashboard-criptos"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="criptomoedas">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Criptomoedas</h2>
+                        <p>Lista de ativos cadastrados</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Nome</th><th>Descrição</th><th>Preço registrado</th><th>Site</th></tr>
+                        </thead>
+                        <tbody id="lista-criptos"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="carteiras">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Carteiras</h2>
+                        <p>Ativos e quantidades por usuário</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Usuário</th><th>Criptomoeda</th><th>Quantidade</th><th>Valor médio</th></tr>
+                        </thead>
+                        <tbody id="lista-carteiras"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="transacoes">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Transações</h2>
+                        <p>Compras e vendas registradas</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Usuário</th><th>Criptomoeda</th><th>Tipo</th><th>Quantidade</th><th>Valor total</th><th>Data</th></tr>
+                        </thead>
+                        <tbody id="lista-transacoes"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="historico">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Histórico de preços</h2>
+                        <p>Registros de valores das criptomoedas</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Criptomoeda</th><th>Valor</th><th>Data e hora</th></tr>
+                        </thead>
+                        <tbody id="lista-historico"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="usuarios">
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Usuários</h2>
+                        <p>Clientes cadastrados na plataforma</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Cidade</th><th>Estado</th></tr>
+                        </thead>
+                        <tbody id="lista-usuarios"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <p id="mensagem" class="message"></p>
+        <footer>© 2026 CryptoVault — Projeto acadêmico de corretora de criptomoedas.</footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
